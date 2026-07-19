@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Shop Name] — Base Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;1,400&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+--midnight:#0A0E1C;
+--midnight-deep:#060812;
+--navy:#131A2E;
+--navy-mid:#1B2440;
+--platinum:#C7CCD9;
+--platinum-dim:rgba(199,204,217,0.4);
+--ivory:#F3F1EA;
+--ivory-dim:rgba(243,241,234,0.62);
+--frost:#7C93B8;
+--line:rgba(199,204,217,0.16);
+--f-display:'Petrona',Georgia,serif;
+--f-body:'Public Sans',system-ui,sans-serif;
+--ease:cubic-bezier(0.22,1,0.36,1);
+}
+html{scroll-behavior:smooth;}
+body{
+font-family:var(--f-body);
+background:var(--midnight);
+color:var(--ivory);
+-webkit-font-smoothing:antialiased;
+overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--platinum);color:var(--midnight);}
+
+#template-badge{
+position:fixed;bottom:18px;right:18px;z-index:999;
+background:var(--ivory);color:var(--midnight);
+font-family:var(--f-body);font-size:10.5px;letter-spacing:.03em;
+padding:12px 16px;line-height:1.55;max-width:230px;
+box-shadow:0 10px 28px rgba(0,0,0,0.4);
+}
+#template-badge b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;color:var(--navy);}
+#template-badge button{
+margin-top:8px;background:none;border:1px solid rgba(10,14,28,0.3);color:var(--midnight);
+font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;cursor:pointer;
+}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- announcement bar ---------- */
+.announce{
+background:var(--platinum);color:var(--midnight);text-align:center;
+padding:9px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+}
+
+/* ---------- nav ---------- */
+header{
+position:sticky;top:0;z-index:100;background:rgba(10,14,28,0.92);
+backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+padding:22px 5vw;display:flex;align-items:center;justify-content:space-between;
+}
+.wordmark{font-family:var(--f-display);font-size:1.35rem;letter-spacing:.02em;}
+nav ul{list-style:none;display:flex;gap:36px;}
+nav a{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-dim);transition:color .3s;}
+nav a:hover{color:var(--ivory);}
+.nav-right{display:flex;align-items:center;gap:26px;}
+.nav-icon{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-dim);cursor:pointer;transition:color .3s;}
+.nav-icon:hover{color:var(--platinum);}
+
+/* ---------- hero ---------- */
+#hero{
+position:relative;min-height:92vh;display:grid;grid-template-columns:1fr 1fr;
+align-items:center;padding:0 5vw;gap:60px;
+}
+.hero-copy{max-width:460px;}
+.hero-kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--frost);}
+.hero-title{
+font-family:var(--f-display);font-weight:400;font-style:italic;
+font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.06;margin-top:18px;
+}
+.hero-sub{margin-top:22px;font-size:.98rem;font-weight:300;color:var(--ivory-dim);line-height:1.8;max-width:400px;}
+.hero-ctas{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+padding:15px 34px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+border:1px solid var(--platinum);cursor:pointer;transition:all .35s var(--ease);
+}
+.btn.solid{background:var(--platinum);color:var(--midnight);}
+.btn.solid:hover{background:var(--ivory);border-color:var(--ivory);}
+.btn.ghost{color:var(--ivory);}
+.btn.ghost:hover{background:var(--platinum);color:var(--midnight);}
+.hero-visual{
+position:relative;aspect-ratio:4/5;
+background:linear-gradient(155deg,var(--navy-mid) 0%,var(--navy) 55%,var(--midnight-deep) 100%);
+overflow:hidden;
+}
+.hero-visual::after{
+content:'';position:absolute;inset:0;
+background:linear-gradient(115deg,transparent 40%,rgba(199,204,217,0.14) 50%,transparent 60%);
+transform:translateX(-120%);
+animation:shine 4.5s 1.2s ease-in-out infinite;
+}
+@keyframes shine{0%{transform:translateX(-120%);}18%{transform:translateX(120%);}100%{transform:translateX(120%);}}
+.hero-visual-tag{
+position:absolute;bottom:26px;left:26px;font-size:10px;letter-spacing:.18em;
+text-transform:uppercase;color:rgba(243,241,234,0.7);
+}
+
+/* ---------- marquee strip ---------- */
+.marquee-strip{
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+overflow:hidden;padding:16px 0;background:var(--navy);
+}
+.marquee-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content;}
+.marquee-track span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-dim);}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- section shell ---------- */
+.sec{padding:clamp(80px,10vw,140px) 5vw;}
+.sec-wide{max-width:1240px;margin:0 auto;}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap;}
+.kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--frost);}
+.sec-title{font-family:var(--f-display);font-weight:400;font-style:italic;font-size:clamp(1.8rem,3vw,2.6rem);margin-top:14px;}
+.sec-link{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-dim);border-bottom:1px solid var(--platinum-dim);padding-bottom:4px;transition:color .3s;}
+.sec-link:hover{color:var(--platinum);}
+
+/* ---------- product grid ---------- */
+#edit{background:var(--midnight);}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);}
+.product-card{background:var(--midnight);cursor:pointer;position:relative;overflow:hidden;}
+.product-img{
+aspect-ratio:3/4;background:linear-gradient(160deg,var(--navy-mid),var(--midnight-deep));
+position:relative;transition:transform .6s var(--ease);
+}
+.product-card:hover .product-img{transform:scale(1.04);}
+.product-badge{
+position:absolute;top:14px;left:14px;background:var(--platinum);color:var(--midnight);
+font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;
+}
+.product-info{padding:18px 4px;}
+.product-name{font-family:var(--f-display);font-style:italic;font-size:1.05rem;}
+.product-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:.85rem;color:var(--ivory-dim);}
+.product-price{color:var(--platinum);}
+.product-order{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--frost);border-bottom:1px solid var(--platinum-dim);padding-bottom:2px;}
+
+/* ---------- lookbook full-bleed break ---------- */
+#lookbook{position:relative;height:70vh;min-height:460px;background:linear-gradient(150deg,#1E2A47,#0D1220);}
+.lookbook-caption{
+position:absolute;left:5vw;bottom:44px;max-width:420px;
+}
+.lookbook-caption .kicker{color:var(--platinum);}
+.lookbook-caption p{margin-top:14px;font-family:var(--f-display);font-style:italic;font-size:1.4rem;line-height:1.4;}
+
+/* ---------- trust row: press / reviews, not generic stat cards ---------- */
+#trust{background:var(--navy);}
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);}
+.trust-cell{background:var(--navy);padding:44px 40px;}
+.trust-quote{font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.6;}
+.trust-attr{margin-top:16px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-dim);}
+
+/* ---------- waitlist / urgency + newsletter ---------- */
+#capture{background:var(--midnight-deep);text-align:center;}
+.capture-inner{max-width:560px;margin:0 auto;}
+.capture-inner .sec-title{margin-top:16px;}
+.capture-form{margin-top:36px;display:flex;gap:10px;border-bottom:1px solid var(--platinum-dim);padding-bottom:14px;}
+.capture-form input{
+flex:1;background:transparent;border:none;color:var(--ivory);font-family:var(--f-body);
+font-size:.95rem;outline:none;
+}
+.capture-form button{
+background:none;border:none;color:var(--platinum);font-size:11px;letter-spacing:.16em;
+text-transform:uppercase;cursor:pointer;white-space:nowrap;
+}
+.capture-note{margin-top:18px;font-size:.82rem;color:var(--ivory-dim);font-weight:300;}
+
+footer{
+background:var(--midnight-deep);border-top:1px solid var(--line);
+padding:50px 5vw 26px;
+}
+.foot-inner{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:36px;}
+.foot-brand-block{max-width:320px;}
+.foot-brand-block p{margin-top:12px;font-size:.85rem;color:var(--ivory-dim);line-height:1.7;}
+.foot-contact{display:flex;flex-direction:column;gap:10px;}
+.foot-contact .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--frost);}
+.foot-contact .v{font-size:.9rem;color:var(--ivory-dim);}
+.foot-bottom{
+max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory-dim);
+}
+
+@media(max-width:960px){
+nav ul{display:none;}
+#hero{grid-template-columns:1fr;padding-top:60px;}
+.product-grid{grid-template-columns:1fr 1fr;}
+.trust-row{grid-template-columns:1fr;}
+.foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none;transition:none;}
+.hero-visual::after{animation:none;}
+.marquee-track{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="template-badge">
+<b>Base Template</b>
+Bracketed text like [Shop Name] marks what changes per client. Structure and motion stay as-is.
+<button onclick="this.parentElement.remove()">Dismiss</button>
+</div>
+
+<div class="announce">[Local Delivery Available] · [New Stock Weekly] · [Message Us to Order]</div>
+
+<header>
+<a href="#hero" class="wordmark">[Shop Name]</a>
+<nav>
+<ul>
+<li><a href="#edit">[New In]</a></li>
+<li><a href="#lookbook">[The Edit]</a></li>
+<li><a href="#trust">Reviews</a></li>
+<li><a href="#capture">[Waitlist]</a></li>
+</ul>
+</nav>
+<div class="nav-right">
+<a href="#" class="btn solid" style="padding:10px 22px;">Order via [App Name]</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-copy">
+<p class="hero-kicker reveal">[Collection Name] · [Season / Year]</p>
+<h1 class="hero-title reveal">[The piece worth<br>the wait]</h1>
+<p class="hero-sub reveal">[One sentence on what makes this drop different — material, scarcity, or craft. Specific beats generic: name the actual thing, not "quality you can trust."]</p>
+<div class="hero-ctas reveal">
+<a href="#" class="btn solid">Order via [App Name]</a>
+<a href="#" class="btn ghost">Message on WhatsApp</a>
+</div>
+</div>
+<div class="hero-visual reveal">
+<span class="hero-visual-tag">[Product / Campaign Image]</span>
+</div>
+</section>
+
+<div class="marquee-strip">
+<div class="marquee-track">
+<span>[As Seen In — Publication]</span><span>·</span>
+<span>[Handmade / Small Batch]</span><span>·</span>
+<span>[Free Returns Within 30 Days]</span><span>·</span>
+<span>[As Seen In — Publication]</span><span>·</span>
+<span>[Handmade / Small Batch]</span><span>·</span>
+<span>[Free Returns Within 30 Days]</span><span>·</span>
+</div>
+</div>
+
+<!-- THE EDIT — product grid -->
+<section id="edit" class="sec">
+<div class="sec-wide">
+<div class="sec-head">
+<div>
+<p class="kicker reveal">[New In]</p>
+<h2 class="sec-title reveal">The Current Edit</h2>
+</div>
+</div>
+<div class="product-grid">
+<div class="product-card reveal">
+<div class="product-img"><span class="product-badge">[New]</span></div>
+<div class="product-info"><div class="product-name">[Product Name]</div><div class="product-meta"><span>[Material / Detail]</span><span class="product-price">[$000]</span></div><a href="#" class="product-order">Order via [App Name] →</a></div>
+</div>
+<div class="product-card reveal">
+<div class="product-img"><span class="product-badge">[Bestseller]</span></div>
+<div class="product-info"><div class="product-name">[Product Name]</div><div class="product-meta"><span>[Material / Detail]</span><span class="product-price">[$000]</span></div><a href="#" class="product-order">Order via [App Name] →</a></div>
+</div>
+<div class="product-card reveal">
+<div class="product-img"></div>
+<div class="product-info"><div class="product-name">[Product Name]</div><div class="product-meta"><span>[Material / Detail]</span><span class="product-price">[$000]</span></div><a href="#" class="product-order">Order via [App Name] →</a></div>
+</div>
+<div class="product-card reveal">
+<div class="product-img"><span class="product-badge">[Limited]</span></div>
+<div class="product-info"><div class="product-name">[Product Name]</div><div class="product-meta"><span>[Material / Detail]</span><span class="product-price">[$000]</span></div><a href="#" class="product-order">Order via [App Name] →</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LOOKBOOK BREAK -->
+<section id="lookbook" class="reveal">
+<div class="lookbook-caption">
+<p class="kicker">[The Edit — Campaign]</p>
+<p>[A short evocative line about how the piece is worn or used — not a spec.]</p>
+</div>
+</section>
+
+<!-- TRUST -->
+<section id="trust" class="sec">
+<div class="sec-wide">
+<div class="sec-head"><div><p class="kicker reveal">[In Their Words]</p><h2 class="sec-title reveal">Reviews &amp; Press</h2></div></div>
+<div class="trust-row">
+<div class="trust-cell reveal">
+<p class="trust-quote">"[A specific, believable customer quote — not 'amazing product,' but what it solved for them.]"</p>
+<p class="trust-attr">[Customer Name], [City]</p>
+</div>
+<div class="trust-cell reveal">
+<p class="trust-quote">"[A second quote, different angle — durability, gifting, fit.]"</p>
+<p class="trust-attr">[Customer Name], [City]</p>
+</div>
+<div class="trust-cell reveal">
+<p class="trust-quote">"[Press mention or editorial line, if available — otherwise a third customer quote.]"</p>
+<p class="trust-attr">[Publication or Customer Name]</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CAPTURE -->
+<section id="capture" class="sec">
+<div class="capture-inner">
+<p class="kicker reveal">[Stay In The Loop]</p>
+<h2 class="sec-title reveal">Get Notified of New Stock</h2>
+<form class="capture-form reveal" id="captureForm">
+<input type="email" placeholder="[email@address.com]" required>
+<button type="submit">Notify Me →</button>
+</form>
+<p class="capture-note reveal">[No spam — one note per new drop or restock. Unsubscribe anytime.]</p>
+</div>
+</section>
+
+<footer>
+<div class="foot-inner">
+<div class="foot-brand-block">
+<div class="wordmark" style="font-size:1.15rem;">[Shop Name]</div>
+<p>[One-line brand description — what you make, where you're based.]</p>
+</div>
+<div class="foot-contact">
+<div><span class="k">Order</span><br><span class="v">[Message on WhatsApp] · [App Name]</span></div>
+</div>
+<div class="foot-contact">
+<div><span class="k">Contact</span><br><span class="v">[hello@shopname.com]</span></div>
+</div>
+<div class="foot-contact">
+<div><span class="k">Follow</span><br><span class="v">[@shopname]</span></div>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© [Year] · [Shop Name]</span>
+<span>Base template — [replace before delivery]</span>
+</div>
+</footer>
+
+<script>
+document.getElementById('captureForm').addEventListener('submit', function(e){
+e.preventDefault();
+alert('Template demo — wire this to a free form backend (Web3Forms, formsubmit.co) or a WhatsApp link, so new-stock alerts go straight to you, not a fake checkout.');
+});
+
+const io = new IntersectionObserver((entries)=>{
+entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
